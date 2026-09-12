@@ -1,220 +1,213 @@
-import java.util.Arrays;
 import java.util.Scanner;
-import java.util.Map;
 
-public class bank
-{
-    public static void main(String [] args)
-    {
-        Scanner entry = new Scanner(System.in);
+public class BankApplication {
+    
+    
+    private static final Scanner scanner = new Scanner(System.in);
+    private static String loggedInUser = null;
 
-            //User1
+    public static void main(String[] args) {
+        System.out.println("=== Çınar Bank Sistemine Hoş Geldiniz ===");
+
+        if (!login()) {
+            System.out.println("Hatalı kullanıcı adı veya şifre! Sistem kapatılıyor.");
+            scanner.close();
+            return;
+        }
+
+        boolean isRunning = true;
+       
+        while (isRunning) {
+            printMainMenu();
+            int secim = getIntInput();
+
+           
+            switch (secim) {
+                case 1 -> handleCalculator();
+                case 2 -> handleCurrencyExchange();
+                case 3 -> handleTransfer();
+                case 4 -> handleApplications();
+                case 5 -> handleQROperations();
+                case 6 -> {
+                    System.out.println("Çıkış yapılıyor... İyi günler dileriz, " + loggedInUser + "!");
+                    isRunning = false;
+                }
+                default -> System.out.println("Geçersiz bir değer girdiniz, lütfen tekrar deneyin.");
+            }
+        }
+        
+        scanner.close(); 
+    }
+
+   
+
+    private static boolean login() {
         String correctUsername = "Murat";
         String correctPassword = "123123";
 
-        //Kullanıcı girişi
-        System.out.print("Kullanıcı adı: ");
-        String username = entry.nextLine();
+        System.out.print("Kullanıcı Adı: ");
+        String username = scanner.nextLine();
 
-        //Şifre girişi
         System.out.print("Şifre: ");
-        String password = entry.nextLine();
+        String password = scanner.nextLine();
 
         if (username.equals(correctUsername) && password.equals(correctPassword)) {
-            System.out.println("Giriş başarılı! Hoş geldiniz, " + username + "!");
+            loggedInUser = username;
+            System.out.println("\nGiriş başarılı! Hoş geldiniz, " + loggedInUser + ".");
+            return true;
         }
-        else
-        {
-            System.out.println("Hatalı kullanıcı adı veya şifre! Giriş başarısız.");
-            entry.close();
-            return; // Programı bitir
-        }
-
-        System.out.print("1: Hesap Makinesi \n2: Doviz Hesaplama\n3: Para transferi\n4: Başvurular\n5: QR işlemler\n6: Çıkış\n");
-        System.out.print(username + " hangi işlemi yapmak istersin?: ");
-        int secim = entry.nextInt();
-
-        switch (secim)
-        {
-            case 1:
-        System.out.print("Hesap makinesi işlemleri için (1: +, 2: -, 3: *, 4: /): ");
-        int choice = entry.nextInt();
-
-        switch (choice)
-        {
-            case 1:
-                System.out.print(username + " kaç sayıyı işleme almak istiyorsun?: ");
-                int sayilar = entry.nextInt();
-                double toplam = 0;
-            for (int i = 1; i <= sayilar; i++)
-            {
-                System.out.print("Sayı gir: ");
-                int sayi = entry.nextInt();
-                toplam += sayi;
-
-            }
-                System.out.println("Girdiğin sayıların toplamı: " + toplam);
-                entry.close();
-            break;
-            case 2:
-                System.out.print("Birinci sayıyı gir: ");
-                int sayi1 = entry.nextInt();
-                System.out.print("İkinci sayıyı gir: ");
-                int sayi2 = entry.nextInt();
-                System.out.println("Sonuç: " + (sayi1-sayi2));
-                entry.close();
-                break;
-            case 3:
-                System.out.print(username + " kaç sayıyı işleme almak istiyorsun?: ");
-                int sayilar2 = entry.nextInt();
-                double toplamcarp = 1;
-                for (int i = 1; i <= sayilar2; i++)
-                {
-                    System.out.print("Sayı gir: ");
-                    int sayicarp = entry.nextInt();
-                    toplamcarp = sayicarp * sayicarp;
-                }
-                System.out.println("Sonuç: " + toplamcarp);
-                entry.close();
-                break;
-            case 4:
-                System.out.print("Birinci sayıyı gir: ");
-                int sayibol1 = entry.nextInt();
-                System.out.print("İkinci sayıyı gir: ");
-                int sayibol2 = entry.nextInt();
-                System.out.println("Sonuç: " + (sayibol1/sayibol2));
-                break;
-            default:
-                System.out.println(username + "Geçersiz bir değer girdin, program sonlandırılıyor...");
-                entry.close();
-                break;
-        }
-            case 2:
-                double dolar = 35.40;
-                double euro = 36.27;
-                double altın = 3050;
-
-                System.out.print(username + " hangi dovizi dönüştürmek istiyorsun?: ");
-                System.out.print("Dolar: 1, Euro: 2, Altın: 3");
-                int dovizid = entry.nextInt();
-
-                switch (dovizid)
-                {
-                    case 1:
-                        System.out.print("Dönüştürmek istediğin miktar (TL): ");
-                        double lira = entry.nextDouble();
-                        System.out.println(lira + " TL, Dolar olarak: " + (lira / dolar));
-                        entry.close();
-                        break;
-                    case 2:
-                        System.out.print("Dönüştürmek istediğin miktar (TL): ");
-                        double lira2 = entry.nextDouble();
-                        System.out.println(lira2 + " TL, Euro olarak: " + (lira2 / euro));
-                        entry.close();
-                        break;
-                    case 3:
-                        System.out.print("Dönüştürmek istediğin miktar (TL): ");
-                        double lira3 = entry.nextDouble();
-                        System.out.println(lira3 + " TL, Altın olarak: " + (lira3 / altın));
-                        entry.close();
-                        break;
-                    default:
-                        System.out.println("Geçersiz döviz seçimi.");
-                        entry.close();
-                        break;
-                }
-            case 3:
-
-                System.out.println("Örnek ID: MRT21");
-                System.out.print(username + " para göndermek istediğiniz kişinin ID numarasını gir: ");
-                int id = entry.nextInt();
-
-                System.out.print(username + " ne kadar göndermek istiyorsun?: ");
-                int para = entry.nextInt();
-
-                entry.nextLine();
-
-                System.out.print("Açıklama: ");
-                String mesaj = entry.nextLine();
-
-                System.out.println("\n=== İşlem Özeti ===");
-                System.out.println(id + " numarasına " + para + " TL gönderdiniz.");
-                System.out.println("Açıklama: " + mesaj);
-                entry.close();
-                break;
-            case 4:
-                System.out.println("=== Başvurular ===");
-                System.out.print("1: Kredi kartı başvurusu\n2: Banka kartı başvurusu\n");
-                System.out.print("Giriş: ");
-                int card = entry.nextInt();
-
-                switch (card)
-                {
-                    case 1:
-                        entry.nextLine();
-
-                        System.out.println("Kredi kartı başvurunuz alınmıştır!");
-                        System.out.print("Adres giriniz: ");
-                        String kadres = entry.nextLine();
-                        System.out.println("\n=== İşlem Özeti ===");
-                        System.out.println("Adresiniz: " + kadres);
-                        System.out.println("Kartınız yakında adresinizde olacaktır!");
-                        entry.close();
-                        break;
-
-                    case 2:
-                        entry.nextLine();
-
-                        System.out.println("Banka kartı başvurunuz alınmıştır!");
-                        System.out.print("Adres giriniz: ");
-                        String badres = entry.nextLine();
-                        System.out.println("\n=== İşlem Özeti ===");
-                        System.out.println("Adresiniz: " + badres);
-                        System.out.println("Kartınız yakında adresinizde olacaktır!");
-                        entry.close();
-                        break;
-
-                    default:
-                        System.out.println("Geçersiz karakter girdiniz, program kapatılıyor..");
-                        entry.close();
-                        break;
-                }
-            case 5:
-                System.out.println("== QR İşlemler ==");
-                System.out.println("QR işlemlere geçmeden önce konumu aktif etmeyi unutmayın!");
-                System.out.println("1: QR ile para çekme \n2: QR ile para yatırma \n3: QR ile ödeme yapma");
-                System.out.print("Giriş: ");
-                int qr = entry.nextInt();
-
-                switch (qr)
-                {
-                    case 1:
-                        System.out.print("Çekmek istediğiniz miktarı girin: ");
-                        int qrparac = entry.nextInt();
-                        System.out.println(qrparac + " miktarında para çekme işleminiz gerçekleşti!");
-                        break;
-                    case 2:
-                        System.out.print("Yatırmak istediğiniz miktarı girin: ");
-                        int qrparay = entry.nextInt();
-                        System.out.println(qrparay + " miktarında para yatırma işleminiz gerçekleşti!");
-                        break;
-                    case 3:
-                        System.out.println("Sanal pos üzerinde bulunan QR kodu okutunuz!");
-                        break;
-                    default:
-                        System.out.println("Geçersiz değer girdiniz, sistem kapatılıyor...");
-                        break;
-                }
-            case 6:
-                System.out.println(username + " çıkış işlemi gerçekleşiyor.");
-                System.out.println("Çıkış yapılıyor...");
-                entry.close();
-                break;
-            default:
-                System.out.println(username + "Geçersiz bir değer girdin, program sonlandırılıyor...");
-                entry.close();
-                break;
+        return false;
     }
-}
 
+    private static void printMainMenu() {
+        System.out.println("\n--- ANA MENÜ ---");
+        System.out.println("1: Hesap Makinesi");
+        System.out.println("2: Döviz Hesaplama");
+        System.out.println("3: Para Transferi");
+        System.out.println("4: Başvurular");
+        System.out.println("5: QR İşlemler");
+        System.out.println("6: Çıkış");
+        System.out.print(loggedInUser + ", hangi işlemi yapmak istersin?: ");
+    }
+
+ 
+
+    private static void handleCalculator() {
+        System.out.print("İşlem seç (1: +, 2: -, 3: *, 4: /): ");
+        int choice = getIntInput();
+
+        switch (choice) {
+            case 1 -> {
+                System.out.print("Kaç sayıyı toplamak istiyorsun?: ");
+                int count = getIntInput();
+                double sum = 0;
+                for (int i = 1; i <= count; i++) {
+                    System.out.print(i + ". Sayı: ");
+                    sum += scanner.nextDouble();
+                }
+                System.out.println("Sonuç: " + sum);
+            }
+            case 2 -> {
+                System.out.print("Birinci sayı: ");
+                double num1 = scanner.nextDouble();
+                System.out.print("İkinci sayı: ");
+                double num2 = scanner.nextDouble();
+                System.out.println("Sonuç: " + (num1 - num2));
+            }
+            case 3 -> {
+                System.out.print("Kaç sayıyı çarpmak istiyorsun?: ");
+                int count = getIntInput();
+                double total = 1;
+                for (int i = 1; i <= count; i++) {
+                    System.out.print(i + ". Sayı: ");
+                    total *= scanner.nextDouble();
+                }
+                System.out.println("Sonuç: " + total);
+            }
+            case 4 -> {
+                System.out.print("Bölünen sayı: ");
+                double num1 = scanner.nextDouble();
+                System.out.print("Bölen sayı: ");
+                double num2 = scanner.nextDouble();
+                if (num2 == 0) {
+                    System.out.println("Hata: Bir sayı sıfıra bölünemez!");
+                } else {
+                    System.out.println("Sonuç: " + (num1 / num2));
+                }
+            }
+            default -> System.out.println("Geçersiz işlem tipi.");
+        }
+    }
+
+    private static void handleCurrencyExchange() {
+        final double DOLAR_KURU = 35.40;
+        final double EURO_KURU = 36.27;
+        final double ALTIN_KURU = 3050.0;
+
+        System.out.print("Döviz Tipi Seç (1: Dolar, 2: Euro, 3: Altın): ");
+        int currencyId = getIntInput();
+
+        System.out.print("Dönüştürmek istediğin miktar (TL): ");
+        double tlAmount = scanner.nextDouble();
+
+        switch (currencyId) {
+            case 1 -> System.out.printf("%.2f TL = %.2f Dolar\n", tlAmount, (tlAmount / DOLAR_KURU));
+            case 2 -> System.out.printf("%.2f TL = %.2f Euro\n", tlAmount, (tlAmount / EURO_KURU));
+            case 3 -> System.out.printf("%.2f TL = %.2f Gram Altın\n", tlAmount, (tlAmount / ALTIN_KURU));
+            default -> System.out.println("Geçersiz döviz seçimi.");
+        }
+    }
+
+    private static void handleTransfer() {
+        System.out.println("Örnek ID: MRT21");
+        System.out.print("Alıcı ID: ");
+        String targetId = scanner.nextLine(); 
+
+        System.out.print("Gönderilecek Tutar (TL): ");
+        double amount = scanner.nextDouble();
+        scanner.nextLine();
+
+        System.out.print("Açıklama: ");
+        String description = scanner.nextLine();
+
+        System.out.println("\n=== İŞLEM ÖZETİ ===");
+        System.out.println("Alıcı ID: " + targetId);
+        System.out.println("Tutar: " + amount + " TL");
+        System.out.println("Açıklama: " + description);
+        System.out.println("Durum: BAŞARILI");
+    }
+
+    private static void handleApplications() {
+        System.out.println("=== Başvurular ===");
+        System.out.println("1: Kredi Kartı Başvurusu\n2: Banka Kartı Başvurusu");
+        System.out.print("Seçim: ");
+        int card = getIntInput();
+
+        if (card == 1 || card == 2) {
+            String cardType = (card == 1) ? "Kredi Kartı" : "Banka Kartı";
+            System.out.print("Teslimat Adresi Giriniz: ");
+            String address = scanner.nextLine();
+            
+            System.out.println("\n=== İŞLEM ÖZETİ ===");
+            System.out.println("Başvuru: " + cardType);
+            System.out.println("Adresiniz: " + address);
+            System.out.println("Durum: Kartınız en kısa sürede adresinize teslim edilecektir!");
+        } else {
+            System.out.println("Geçersiz kart seçimi.");
+        }
+    }
+
+    private static void handleQROperations() {
+        System.out.println("== QR İşlemler ==");
+        System.out.println("Not: Konum servislerinizin aktif olduğundan emin olun.");
+        System.out.println("1: Para Çekme \n2: Para Yatırma \n3: Ödeme Yapma");
+        System.out.print("Seçim: ");
+        int qr = getIntInput();
+
+        switch (qr) {
+            case 1 -> {
+                System.out.print("Çekilecek Miktar (TL): ");
+                int amount = getIntInput();
+                System.out.println(amount + " TL QR ile çekme işleminiz onaylandı. Lütfen ATM'den paranızı alın.");
+            }
+            case 2 -> {
+                System.out.print("Yatırılacak Miktar (TL): ");
+                int amount = getIntInput();
+                System.out.println(amount + " TL hesabınıza aktarıldı.");
+            }
+            case 3 -> System.out.println("Lütfen kameranızı sanal POS üzerindeki QR koda doğru tutun...");
+            default -> System.out.println("Geçersiz işlem.");
+        }
+    }
+
+
+    private static int getIntInput() {
+        while (!scanner.hasNextInt()) {
+            System.out.print("Lütfen geçerli bir sayı girin: ");
+            scanner.next();
+        }
+        int value = scanner.nextInt();
+        scanner.nextLine(); 
+        return value;
+    }
 }
